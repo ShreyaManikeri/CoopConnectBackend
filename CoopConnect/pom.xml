@@ -12,7 +12,7 @@
 	<groupId>com.cdac</groupId>
 	<artifactId>spring-security4</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>spring-security4</name>
+	<name>CoopConnect</name>
 	<description>Spring Security Demo With JWT and DB based User Details with
 		custom spring config
 		Service</description>
