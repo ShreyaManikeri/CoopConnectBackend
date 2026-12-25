@@ -1,6 +1,7 @@
 package com.coop_connect.entities;
 
 import com.coop_connect.enums.SocietyLevel;
+import com.coop_connect.enums.SocietyStatus;
 
 //public class CooperativeSociety {
 //
@@ -49,4 +50,7 @@ public class CooperativeSociety {
     private String city;
 
     private String pincode;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private SocietyStatus status;
 }

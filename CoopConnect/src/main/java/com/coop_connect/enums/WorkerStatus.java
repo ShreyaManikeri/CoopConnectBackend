@@ -4,5 +4,6 @@ public enum WorkerStatus {
 
 	   PENDING,
 	    VERIFIED,
-	    REJECTED
+	    REJECTED,
+	    APPROVED
 }

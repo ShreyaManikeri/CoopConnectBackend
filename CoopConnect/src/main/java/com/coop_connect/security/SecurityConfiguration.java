@@ -42,19 +42,34 @@ public class SecurityConfiguration {
 		request.requestMatchers("/v3/api-docs/**","/swagger-ui/**","/users/encrypt-passwords")
 		.permitAll()
 		//3.2 Allow public access to - getting company details
-		.requestMatchers(HttpMethod.GET,"/companies").permitAll() 
+		.requestMatchers(HttpMethod.POST,"/customers/register").permitAll() 
+		.requestMatchers(HttpMethod.POST,"/societies/register").permitAll() 
+		.requestMatchers(HttpMethod.POST, "/workers/register").permitAll()
+		.requestMatchers("/workers/pending",
+                "/workers/*/approve",
+                "/workers/*/reject")
+.hasAuthority("ROLE_SOCIETY_ADMIN")
+.requestMatchers(
+	    HttpMethod.GET, "/societies/pending"
+	).hasAuthority("ROLE_FEDERATION_ADMIN")
+
+	.requestMatchers(
+	    HttpMethod.PATCH,
+	    "/societies/*/approve",
+	    "/societies/*/reject"
+	).hasAuthority("ROLE_FEDERATION_ADMIN")
 		// Allow public access to - any user 's signin
 				.requestMatchers(HttpMethod.POST,"/users/signin").permitAll() 
 		
 		//3.3 Only candidate should be able to apply for jobs
-		.requestMatchers(HttpMethod.POST,"/job-applications")
-		.hasRole("CANDIDATE")
+//		.requestMatchers(HttpMethod.POST,"/job-applications")
+//		.hasRole("CANDIDATE")
 		//3.4 Only admin should be able to add company
-		.requestMatchers(HttpMethod.POST,"/companies")
-		.hasRole("ADMIN")
+//		.requestMatchers(HttpMethod.POST,"/companies")
+//		.hasRole("ADMIN")
 		//3.5 Only company should be able to update company
-				.requestMatchers(HttpMethod.PUT,"/companies")
-				.hasRole("COMPANY")
+//				.requestMatchers(HttpMethod.PUT,"/companies")
+//				.hasRole("COMPANY")
 				//3.6 any other remaining request needs - authentication
 				.anyRequest().authenticated()
 				

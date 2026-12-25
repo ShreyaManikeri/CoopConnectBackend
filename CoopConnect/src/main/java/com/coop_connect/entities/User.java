@@ -43,12 +43,12 @@ public class User {
     @Column(name = "full_name", nullable = false)
     private String fullName;
 
-    @Column(unique = true, nullable = false)
+    @Column(name = "email", unique = true, nullable = false)
     private String email;
 
-    @Column(unique = true, nullable = false)
+    @Column(name = "phone", unique = true, nullable = false)
     private String phone;
-
+    
     @Column(nullable = false)
     private String password;
 

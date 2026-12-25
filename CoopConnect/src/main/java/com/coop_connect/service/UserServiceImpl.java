@@ -9,6 +9,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.coop_connect.dtos.AuthReq;
 import com.coop_connect.dtos.AuthResp;
+import com.coop_connect.dtos.CustomerRegisterRequest;
+import com.coop_connect.entities.User;
+import com.coop_connect.enums.UserRole;
 import com.coop_connect.repository.UserRepository;
 import com.coop_connect.security.CustomUserDetails;
 import com.coop_connect.security.JwtUtils;
@@ -50,4 +53,29 @@ public class UserServiceImpl implements UserService {
 	}
 	
 
+	@Override
+	public String registerCustomer(CustomerRegisterRequest request) {
+
+	    if (repo.existsByEmail(request.email())) {
+	        throw new RuntimeException("Email already registered");
+	    }
+
+	    if (repo.existsByPhone(request.phone())) {
+	        throw new RuntimeException("Phone already registered");
+	    }
+
+	    User user = new User();
+
+	    user.setFullName(request.fullName());
+	    user.setEmail(request.email());
+	    user.setPhone(request.phone());
+
+	    user.setPassword(encoder.encode(request.password()));
+
+	    user.setRole(UserRole.ROLE_CUSTOMER);
+
+	    repo.save(user);
+
+	    return "Customer registered successfully!";
+	}
 }
